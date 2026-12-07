@@ -1,0 +1,365 @@
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram name="1 ภาพรวมระบบ" id="X5R8ptUtSgQwjxW67S-G">
+    <mxGraphModel dx="1704" dy="895" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1c1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=22;" value="&lt;b&gt;Riftplace System Architecture&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="1300" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontSize=16;fontStyle=1;fillColor=#EAF2FE;strokeColor=#1F6FEB;strokeWidth=2;" value="Browser (หน้าเว็บ)" vertex="1">
+          <mxGeometry height="700" width="320" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontSize=16;fontStyle=1;fillColor=#E8F7F4;strokeColor=#0F9D8A;strokeWidth=2;" value="Server (Node.js)" vertex="1">
+          <mxGeometry height="700" width="440" x="560" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontSize=16;fontStyle=1;fillColor=#FFF6E5;strokeColor=#D4840B;strokeWidth=2;" value="Data (ผ่าน XAMP)" vertex="1">
+          <mxGeometry height="700" width="320" x="1200" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;หน้าเว็บ&lt;/b&gt;&lt;br&gt;HTML + CSS" vertex="1">
+          <mxGeometry height="60" width="280" x="60" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;common.js&lt;/b&gt;&lt;br&gt;ตัวกลางเรียก Server" vertex="1">
+          <mxGeometry height="60" width="280" x="60" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;JS ของแต่ละหน้า&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="280" x="60" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;Cookie&lt;/b&gt;&lt;br&gt;จำว่าล็อกอินอยู่" vertex="1">
+          <mxGeometry height="60" width="280" x="60" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;แชท&lt;/b&gt; (Socket.io)" vertex="1">
+          <mxGeometry height="60" width="280" x="60" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;รูปการ์ด&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="280" x="60" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;ส่งไฟล์หน้าเว็บ&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="400" x="580" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;อ่านข้อมูล + session&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="400" x="580" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;เช็คล็อกอิน / สิทธิ์แอดมิน&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="400" x="580" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;API (routes/)&lt;/b&gt;&lt;br&gt;สมัคร · ขายการ์ด · ตะกร้า&lt;br&gt;ออเดอร์ · แชท · แอดมิน" vertex="1">
+          <mxGeometry height="80" width="400" x="580" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;แชทสด&lt;/b&gt; (Socket.io)" vertex="1">
+          <mxGeometry height="60" width="330" x="580" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;db.js&lt;/b&gt;&lt;br&gt;คุยกับฐานข้อมูล" vertex="1">
+          <mxGeometry height="60" width="400" x="580" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#D4840B;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;ข้อมูลการ์ด&lt;/b&gt;&lt;br&gt;1,408 ใบ (ไฟล์ JSON)" vertex="1">
+          <mxGeometry height="70" width="280" x="1220" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#D4840B;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;รูปที่ผู้ขาย&lt;br&gt;อัปโหลด&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="170" x="1330" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c19" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fontSize=12;fillColor=#FFFFFF;strokeColor=#D4840B;strokeWidth=1.5;" value="&lt;b&gt;MySQL&lt;/b&gt;&lt;br&gt;เก็บทุกอย่าง" vertex="1">
+          <mxGeometry height="110" width="280" x="1220" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c20" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeColor=#888888;strokeWidth=1.5;" value="&lt;b&gt;Riot CDN&lt;/b&gt;&lt;br&gt;รูปการ์ดทางการ" vertex="1">
+          <mxGeometry height="100" width="240" x="80" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c21" edge="1" parent="1" source="p1c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1c11" value="ขอหน้าเว็บ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c22" edge="1" parent="1" source="p1c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;startArrow=block;startFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1c12" value="ส่ง / รับข้อมูล (JSON)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c23" edge="1" parent="1" source="p1c9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#0F9D8A;fontColor=#222222;startArrow=block;startFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1c15" value="ข้อความแชท">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c24" edge="1" parent="1" source="p1c7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p1c6" value="เรียกใช้">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1c25" edge="1" parent="1" source="p1c8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1c6" value="fetch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="470" />
+              <mxPoint x="50" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1c26" edge="1" parent="1" source="p1c10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0.1;entryDx=0;entryDy=0;" target="p1c20" value="โหลดจาก">
+          <mxGeometry relative="1" x="-0.1429" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1c27" edge="1" parent="1" source="p1c11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#555555;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1c12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c28" edge="1" parent="1" source="p1c12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#555555;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1c13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c29" edge="1" parent="1" source="p1c13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#555555;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p1c14" value="ผ่าน">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c30" edge="1" parent="1" source="p1c14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#555555;fontColor=#222222;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;" target="p1c16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c31" edge="1" parent="1" source="p1c15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#555555;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4125;entryY=0;entryDx=0;entryDy=0;" target="p1c16" value="บันทึกข้อความ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c32" edge="1" parent="1" source="p1c16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1c19" value="SQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c33" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" value="บันทึกรูป">
+          <mxGeometry relative="1" x="-0.3143" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="980" y="479.9999999999999" as="sourcePoint" />
+            <mxPoint x="1330" y="479.9999999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1c34" edge="1" parent="1" source="p1c17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;dashed=1;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;" target="p1c19" value="นำเข้าครั้งแรก">
+          <mxGeometry relative="1" x="0.55" as="geometry" />
+        </mxCell>
+        <mxCell id="p1c36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=13;fillColor=#FFFFFF;strokeColor=#BBBBBB;" value="&lt;b&gt;เส้น&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#1F6FEB&quot;&gt;━━&lt;/font&gt; หน้าเว็บ ↔ Server&lt;br&gt;&lt;font color=&quot;#0F9D8A&quot;&gt;━━&lt;/font&gt; แชทสด&lt;br&gt;&lt;font color=&quot;#D4840B&quot;&gt;━━&lt;/font&gt; ข้อมูล / ไฟล์&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;━━&lt;/font&gt; ขั้นตอนใน Server" vertex="1">
+          <mxGeometry height="110" width="320" x="1200" y="810" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2 ตัวอย่าง: กดปุ่ม Pay" id="MvAl5Lk7W444LaQdqaxb">
+    <mxGraphModel dx="1704" dy="895" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2c1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=20;" value="&lt;b&gt;ตัวอย่าง: กดปุ่ม Pay 1 ครั้ง&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1000" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p2c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;Browser&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="220" x="60" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;Server&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="220" x="440" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2c4" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fontSize=12;fillColor=#FFFFFF;strokeColor=#D4840B;strokeWidth=1.5;" value="&lt;b&gt;MySQL&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="220" x="820" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p2c5" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#AAAAAA;fontColor=#222222;endArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="170" y="110" as="sourcePoint" />
+            <mxPoint x="170" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c6" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#AAAAAA;fontColor=#222222;endArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="110" as="sourcePoint" />
+            <mxPoint x="550" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c7" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#AAAAAA;fontColor=#222222;endArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="120" as="sourcePoint" />
+            <mxPoint x="930" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;fillColor=#FFF9DB;strokeColor=#D6B656;fontSize=14;" value="1. กด Pay" vertex="1">
+          <mxGeometry height="44" width="260" x="40" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="p2c9" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;endArrow=block;endFill=1;fontSize=13;" value="2. ขอจ่ายเงิน">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="170" y="210" as="sourcePoint" />
+            <mxPoint x="550" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;fillColor=#FFF9DB;strokeColor=#D6B656;fontSize=14;" value="3. เช็คว่าล็อกอินแล้ว" vertex="1">
+          <mxGeometry height="44" width="260" x="420" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p2c11" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;endArrow=block;endFill=1;fontSize=13;" value="4. หาออเดอร์ที่รอจ่าย">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="320" as="sourcePoint" />
+            <mxPoint x="930" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c12" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;endArrow=block;endFill=1;fontSize=13;" value="5. หักเงิน (ถ้าเงินพอ)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="390" as="sourcePoint" />
+            <mxPoint x="930" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c13" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;endArrow=block;endFill=1;dashed=1;fontSize=13;" value="สำเร็จ / เงินไม่พอ">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="440" as="sourcePoint" />
+            <mxPoint x="550" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c14" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;endArrow=block;endFill=1;fontSize=13;" value="6. เปลี่ยนสถานะเป็น &quot;จ่ายแล้ว&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="510" as="sourcePoint" />
+            <mxPoint x="930" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c15" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;endArrow=block;endFill=1;dashed=1;fontSize=13;" value="สำเร็จ / ถ้าจ่ายซ้ำ → คืนเงิน">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="560" as="sourcePoint" />
+            <mxPoint x="550" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c16" edge="1" parent="1" style="html=1;rounded=0;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;endArrow=block;endFill=1;dashed=1;fontSize=13;" value="7. ส่งผลลัพธ์กลับ">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="620" as="sourcePoint" />
+            <mxPoint x="170" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;fillColor=#FFF9DB;strokeColor=#D6B656;fontSize=14;" value="8. แสดง &quot;จ่ายสำเร็จ&quot;" vertex="1">
+          <mxGeometry height="44" width="260" x="40" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="p2c18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;fillColor=#FFF9DB;strokeColor=#D6B656;align=left;spacingLeft=10;fontSize=14;" value="&lt;b&gt;กดซ้ำ 2 ครั้ง เงินก็ไม่ถูกหักซ้ำ&lt;/b&gt; — เพราะทุกขั้นเช็คเงื่อนไขก่อนเปลี่ยนข้อมูล ครั้งที่สองจึงไม่มีผล" vertex="1">
+          <mxGeometry height="56" width="1000" x="40" y="720" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3 แชทสด (Live Chat)" id="ObvDYiXQb1ceI0KgKTwB">
+    <mxGraphModel dx="1554" dy="816" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3c1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=20;" value="&lt;b&gt;แชทสด (Live Chat)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1300" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;1. ผู้ซื้อ&lt;/b&gt;&lt;br&gt;พิมพ์แล้วกด Send" vertex="1">
+          <mxGeometry height="100" width="210" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;2. ส่งข้อความ&lt;/b&gt;&lt;br&gt;ผ่าน Socket.io" vertex="1">
+          <mxGeometry height="100" width="210" x="330" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;3. Server&lt;/b&gt;&lt;br&gt;เช็คว่าใครส่ง&lt;br&gt;ส่งถึงใคร" vertex="1">
+          <mxGeometry height="100" width="230" x="630" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c5" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fontSize=12;fillColor=#FFFFFF;strokeColor=#D4840B;strokeWidth=1.5;" value="&lt;b&gt;4. MySQL&lt;/b&gt;&lt;br&gt;บันทึกข้อความ" vertex="1">
+          <mxGeometry height="120" width="210" x="940" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;5. ส่งต่อทันที&lt;/b&gt;&lt;br&gt;ให้ทั้ง 2 คน" vertex="1">
+          <mxGeometry height="100" width="260" x="1250" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;ผู้ขาย&lt;/b&gt;&lt;br&gt;เห็นทันที" vertex="1">
+          <mxGeometry height="70" width="160" x="1200" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;ผู้ซื้อ&lt;/b&gt;&lt;br&gt;เห็นข้อความตัวเอง" vertex="1">
+          <mxGeometry height="70" width="160" x="1380" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c9" edge="1" parent="1" source="p3c2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3c3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c10" edge="1" parent="1" source="p3c3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#0F9D8A;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3c4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c11" edge="1" parent="1" source="p3c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3c5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c12" edge="1" parent="1" source="p3c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3c6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c13" edge="1" parent="1" source="p3c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#0F9D8A;fontColor=#222222;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3c7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c14" edge="1" parent="1" source="p3c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#0F9D8A;fontColor=#222222;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p3c8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=14;" value="&lt;b&gt;เปิดหน้าแชท&lt;/b&gt;&lt;br&gt;โหลดข้อความเก่าก่อน" vertex="1">
+          <mxGeometry height="90" width="300" x="40" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="รายชื่อห้องแชท" vertex="1">
+          <mxGeometry height="50" width="440" x="420" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=14;" value="ข้อความเก่าในห้อง" vertex="1">
+          <mxGeometry height="50" width="440" x="420" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c18" edge="1" parent="1" source="p3c15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3c16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3c19" edge="1" parent="1" source="p3c15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p3c17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4 สถานะออเดอร์ (Escrow)" id="SFblBKsWelYvZBxx2TRW">
+    <mxGraphModel dx="1554" dy="816" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p4c1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=20;" value="&lt;b&gt;สถานะคำสั่งซื้อ (Escrow)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1200" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;dashed=1;fillColor=#F1FBF8;strokeColor=#0F9D8A;verticalAlign=bottom;spacingBottom=8;fontSize=14;fontColor=#0F9D8A;fontStyle=1;" value="ช่วงนี้เงินถูกพักไว้กลาง (ยังไม่ถึงผู้ขาย)" vertex="1">
+          <mxGeometry height="350" width="860" x="310" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;รอจ่ายเงิน&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#777777&quot;&gt;pending_payment&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;จ่ายแล้ว&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#777777&quot;&gt;paid&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="340" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;ส่งของแล้ว&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#777777&quot;&gt;shipped&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="640" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#1F6FEB;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;ได้รับของแล้ว&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#777777&quot;&gt;received&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="940" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#0F9D8A;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;ผู้ขายได้เงิน&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#777777&quot;&gt;completed&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="1240" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#D4840B;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;ยกเลิก&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#777777&quot;&gt;cancelled&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="40" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#D4840B;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;มีปัญหา&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#777777&quot;&gt;disputed&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="640" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=12;fillColor=#FFFFFF;strokeColor=#D4840B;strokeWidth=1.5;fontSize=15;" value="&lt;b&gt;คืนเงินผู้ซื้อ&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#777777&quot;&gt;refunded&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="640" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c11" edge="1" parent="1" source="p4c3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p4c4" value="จ่าย">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c12" edge="1" parent="1" source="p4c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p4c5" value="ผู้ขายส่งของ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c13" edge="1" parent="1" source="p4c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p4c6" value="ได้ของ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c14" edge="1" parent="1" source="p4c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p4c7" value="ยืนยัน">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c15" edge="1" parent="1" source="p4c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#1F6FEB;fontColor=#222222;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p4c7" value="ยืนยันเลย">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="75" />
+              <mxPoint x="1340" y="75" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4c16" edge="1" parent="1" source="p4c3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#555555;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p4c8" value="ยกเลิก">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c17" edge="1" parent="1" source="p4c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="p4c9" value="แจ้งปัญหา">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c18" edge="1" parent="1" source="p4c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p4c9" value="แจ้งปัญหา">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c19" edge="1" parent="1" source="p4c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="p4c9" value="แจ้งปัญหา">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c20" edge="1" parent="1" source="p4c9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#D4840B;fontColor=#222222;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p4c10" value="แอดมิน : คืนเงิน">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4c21" edge="1" parent="1" source="p4c9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#0F9D8A;fontColor=#222222;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p4c7" value="แอดมิน : จ่ายผู้ขาย">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1340" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

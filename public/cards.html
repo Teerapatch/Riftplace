@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Database | Riftplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/common.js"></script>
+    <script src="js/cards.js"></script>
+</head>
+
+<body>
+
+    <!-- //Header Part -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html"><img src="pic/Logos/Rift3.png" alt="Riftplace" class="logo-img"></a>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="trade.html">Trade</a></li>
+                <li><a href="cards.html">Cards</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <a href="chat.html" class="header-icon-btn" aria-label="Chat" title="Chat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M12 3C6.48 3 2 7.03 2 12c0 2.13.82 4.09 2.2 5.63L3 22l4.76-1.43C9.07 20.85 10.51 21 12 21c5.52 0 10-4.03 10-9s-4.48-9-10-9zm-4 7.5h8v1.8H8v-1.8zm0 3.4h5.5v1.8H8v-1.8z" />
+                </svg>
+            </a>
+
+            <a href="orders.html" class="header-icon-btn" aria-label="Orders" title="My Orders">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 8l-9-5-9 5 9 5 9-5z"></path>
+                    <path d="M3 8v8l9 5 9-5V8"></path>
+                    <path d="M12 13v8"></path>
+                </svg>
+            </a>
+
+            <a href="cart.html" class="header-icon-btn" aria-label="Cart" title="Cart">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+                    <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+                    <path d="M2.5 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.47 1.2h8.86a1.5 1.5 0 0 0 1.46-1.16L20.5 7.5H6">
+                    </path>
+                </svg>
+            </a>
+
+            <a href="profile.html" class="cygames-id-btn">Profile</a>
+        </div>
+    </header>
+
+    <section id="title-section" class="title-section">
+        <img src="pic/Logos/card.png" alt="Card Database Icon" class="num-img-placeholder">
+        <h2>Card Database</h2>
+        <div class="numbers-subtitle">EVERY RIFTBOUND CARD · MARKET PRICE FROM REAL SALES ON RIFTPLACE</div>
+    </section>
+
+    <main class="container">
+        <section class="filter-panel">
+            <!-- แท็บ Set (เติมจาก /api/sets) -->
+            <div class="set-tabs" id="setTabs"></div>
+
+            <div class="picker-toolbar">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search name or card code, e.g. Jinx or OGN-030" />
+                <select id="typeFilter" class="filter-select" aria-label="Type">
+                    <option value="">All Types</option>
+                    <option value="Unit">Unit</option>
+                    <option value="Spell">Spell</option>
+                    <option value="Gear">Gear</option>
+                    <option value="Legend">Legend</option>
+                    <option value="Battlefield">Battlefield</option>
+                    <option value="Rune">Rune</option>
+                </select>
+                <select id="rarityFilter" class="filter-select" aria-label="Rarity">
+                    <option value="">All Rarities</option>
+                    <option value="Common">Common</option>
+                    <option value="Uncommon">Uncommon</option>
+                    <option value="Rare">Rare</option>
+                    <option value="Epic">Epic</option>
+                    <option value="Showcase">Showcase</option>
+                </select>
+            </div>
+
+            <!-- ปุ่ม Domain ด้านซ้าย + ค่า Energy ด้านขวา -->
+            <div class="filter-row">
+                <div class="domain-chips" id="domainChips"></div>
+                <div class="filter-side">
+                    <select id="energyFilter" class="filter-select" aria-label="Energy cost">
+                        <option value="">Any Energy</option>
+                        <option value="0">Energy 0</option>
+                        <option value="1">Energy 1</option>
+                        <option value="2">Energy 2</option>
+                        <option value="3">Energy 3</option>
+                        <option value="4">Energy 4</option>
+                        <option value="5">Energy 5</option>
+                        <option value="6">Energy 6</option>
+                        <option value="7+">Energy 7+</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <div class="results-meta">
+            <span id="resultsCount">Loading...</span>
+        </div>
+
+        <section class="card-db-grid" id="cardDbGrid"></section>
+
+        <nav class="pagination" id="pagination" aria-label="Page navigation"></nav>
+        <p class="muted-text text-center">Card data &amp; images: Riot Games public card gallery
+            (via riftbound-card-data).</p>
+    </main>
+
+    <!-- Popup รายละเอียดการ์ด -->
+    <div id="cardDetailModal" class="modal-backdrop">
+        <div class="modal-box card-detail-box">
+            <div class="modal-header">
+                <div>
+                    <span id="detailRarity"></span>
+                    <h2 id="detailName">Card Name</h2>
+                    <p id="detailType" class="card-type">UNIT</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModalById('cardDetailModal')">&times;</button>
+            </div>
+            <div class="card-detail-body">
+                <img id="detailImage" src="" alt="Card image" class="card-detail-image">
+                <div class="card-detail-info">
+                    <div class="modal-info-row"><span>Card Code</span><strong id="detailCode">-</strong></div>
+                    <div class="modal-info-row"><span>Set</span><strong id="detailSet">-</strong></div>
+                    <div class="modal-info-row"><span>Printing</span><strong id="detailVariant">-</strong></div>
+                    <div class="modal-info-row"><span>Domain</span><strong id="detailDomain">-</strong></div>
+                    <div class="modal-info-row"><span>Energy / Might</span><strong id="detailStats">-</strong></div>
+                    <div class="modal-info-row"><span>Artist</span><strong id="detailArtist">-</strong></div>
+                    <p id="detailText" class="card-detail-text"></p>
+                    <div class="card-detail-market">
+                        <div class="modal-info-row"><span>Market price</span><strong id="detailMarket">-</strong></div>
+                        <div class="modal-info-row"><span>Sold on Riftplace</span><strong id="detailSold">0</strong></div>
+                        <div id="detailForSale"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- //Footer Part -->
+    <footer id="footer-section">
+        <div class="footer-top">
+            <div class="logo-container">
+                <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+            </div>
+            <div class="footer-socials">
+                <span>Follow @Riftplace_TCG</span>
+                <a href="https://x.com/Jmes_sss" target="_blank"><img src="pic/Logos/X.png" class="contact-img"></a>
+                <a href="https://www.facebook.com/sutikan.jan/" target="_blank"><img src="pic/Logos/fb.png" class="contact-img"></a>
+                <a href="https://www.instagram.com/jmesjmesjmes/" target="_blank"><img src="pic/Logos/ig.png" class="contact-img"></a>
+                <a href="https://www.youtube.com/@jmes1419" target="_blank"><img src="pic/Logos/yt.png" class="contact-img"></a>
+            </div>
+        </div>
+        <div class="footer-bottom-row">
+            <div class="footer-links">
+                <a href="support.html">Contact Us</a>
+                <span>|</span>
+                <a href="index.html#about">About This Site</a>
+                <span>|</span>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div>&copy; Riftplace TCG, Inc. All rights reserved.</div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

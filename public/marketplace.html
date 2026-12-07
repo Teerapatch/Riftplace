@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marketplace | Riftplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/common.js"></script>
+    <script src="js/marketplace.js"></script>
+</head>
+
+<body>
+
+    <!-- //Header Part -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html"><img src="pic/Logos/Rift3.png" alt="Riftplace" class="logo-img"></a>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="trade.html">Trade</a></li>
+                <li><a href="cards.html">Cards</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <a href="chat.html" class="header-icon-btn" aria-label="Chat" title="Chat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M12 3C6.48 3 2 7.03 2 12c0 2.13.82 4.09 2.2 5.63L3 22l4.76-1.43C9.07 20.85 10.51 21 12 21c5.52 0 10-4.03 10-9s-4.48-9-10-9zm-4 7.5h8v1.8H8v-1.8zm0 3.4h5.5v1.8H8v-1.8z" />
+                </svg>
+            </a>
+
+            <a href="orders.html" class="header-icon-btn" aria-label="Orders" title="My Orders">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 8l-9-5-9 5 9 5 9-5z"></path>
+                    <path d="M3 8v8l9 5 9-5V8"></path>
+                    <path d="M12 13v8"></path>
+                </svg>
+            </a>
+
+            <a href="cart.html" class="header-icon-btn" aria-label="Cart" title="Cart">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+                    <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+                    <path d="M2.5 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.47 1.2h8.86a1.5 1.5 0 0 0 1.46-1.16L20.5 7.5H6">
+                    </path>
+                </svg>
+            </a>
+
+            <a href="profile.html" class="cygames-id-btn">Profile</a>
+        </div>
+    </header>
+
+    <!-- Marketplace Banner -->
+    <section class="marketplace-banner">
+        <div class="marketplace-banner-overlay"></div>
+    </section>
+
+    <section id="title-section" class="title-section">
+        <img src="pic/Logos/card.png" alt="Marketplace Icon" class="num-img-placeholder">
+        <h2>Marketplace</h2>
+        <div class="numbers-subtitle">RIFTPLACE · ESCROW PROTECTED</div>
+    </section>
+
+    <main class="container">
+        <!-- Filter & Search Box -->
+        <section class="filter-panel">
+            <!-- แท็บ Set (เติมจาก /api/sets) -->
+            <div class="set-tabs" id="setTabs"></div>
+
+            <div class="picker-toolbar">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search name or card code, e.g. Jinx or OGN-030" />
+                <select id="typeFilter" class="filter-select" aria-label="Card Type">
+                    <option value="">All Types</option>
+                    <option value="Unit">Unit</option>
+                    <option value="Spell">Spell</option>
+                    <option value="Gear">Gear</option>
+                    <option value="Legend">Legend</option>
+                    <option value="Battlefield">Battlefield</option>
+                    <option value="Rune">Rune</option>
+                </select>
+                <select id="gradeFilter" class="filter-select" aria-label="Rarity">
+                    <option value="">All Rarities</option>
+                    <option value="Common">Common</option>
+                    <option value="Uncommon">Uncommon</option>
+                    <option value="Rare">Rare</option>
+                    <option value="Epic">Epic</option>
+                    <option value="Showcase">Showcase</option>
+                </select>
+            </div>
+
+            <!-- ปุ่ม Domain ด้านซ้าย + ตัวกรองของ Marketplace ด้านขวา -->
+            <div class="filter-row">
+                <div class="domain-chips" id="domainChips"></div>
+                <div class="filter-side">
+                    <select id="conditionFilter" class="filter-select" aria-label="Condition">
+                        <option value="">All Conditions</option>
+                        <option value="Mint">Mint</option>
+                        <option value="Near Mint">Near Mint</option>
+                        <option value="Played">Played</option>
+                    </select>
+                    <select id="priceFilter" class="filter-select" aria-label="Price">
+                        <option value="">Any Price</option>
+                        <option value="0-50">Under ฿50</option>
+                        <option value="50-100">฿50 – ฿100</option>
+                        <option value="100-500">฿100 – ฿500</option>
+                        <option value="500-">Over ฿500</option>
+                    </select>
+                    <select id="sortFilter" class="filter-select" aria-label="Sort">
+                        <option value="newest">Sort: Newest</option>
+                        <option value="price_asc">Price: Low → High</option>
+                        <option value="price_desc">Price: High → Low</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Summary Bar -->
+        <div class="results-meta">
+            <span id="resultsCount">Loading...</span>
+            <span id="filterFeedback" class="filter-toast"></span>
+        </div>
+
+        <!-- Card Grid (เติมด้วย JS) -->
+        <section class="card-grid" id="cardGrid"></section>
+
+        <!-- Pagination -->
+        <nav class="pagination" id="pagination" aria-label="Page navigation"></nav>
+    </main>
+
+    <!-- Card Quick-View Modal -->
+    <div id="cardModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span id="modalBadge" class="rarity-pill rarity-rare">RARE</span>
+                    <h2 id="modalTitle">Card Name</h2>
+                    <p id="modalType" class="card-type">UNIT</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModalById('cardModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="Card image" class="modal-card-image">
+                <div id="modalPhotoWrap" class="seller-photo-row" hidden>
+                    <span class="muted-text">Seller's real photo:</span>
+                    <a id="modalPhotoLink" href="#" target="_blank"><img id="modalPhoto" src="" alt="Seller photo"></a>
+                </div>
+                <div class="modal-info-row">
+                    <span>Card Code</span>
+                    <strong id="modalCode">-</strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>Domain</span>
+                    <strong id="modalDomain">-</strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>Seller</span>
+                    <strong><a id="modalSeller" href="#">seller</a> <span id="modalSellerBadge"></span></strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>Shop Rating</span>
+                    <strong id="modalRating">-</strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>Condition</span>
+                    <strong id="modalCondition">Near Mint</strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>Set</span>
+                    <strong id="modalSet">-</strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>Available</span>
+                    <strong id="modalStock">x1</strong>
+                </div>
+                <p id="modalDescription" class="muted-text"></p>
+                <div class="modal-price-bar">
+                    <span id="modalPrice" class="card-price">฿0</span>
+                    <div class="modal-action-btns">
+                        <input type="number" id="modalQty" class="qty-input" value="1" min="1" aria-label="Quantity">
+                        <a id="modalChatBtn" href="chat.html" class="btn-modal-chat" title="Chat with seller" aria-label="Chat">
+                            <img src="pic/Logos/chat.png" alt="Chat Icon" class="modal-chat-icon">
+                        </a>
+                        <button type="button" class="btn-buy" id="addToCartBtn" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+                <p class="modal-report-line">
+                    <button type="button" class="btn-link" onclick="openReport()">Report this listing</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="reportModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h2>Report Listing</h2>
+                    <p class="card-type">FAKE / SCAM / WRONG INFO</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModalById('reportModal')">&times;</button>
+            </div>
+            <form class="modal-body" id="reportForm">
+                <div class="form-group">
+                    <label for="reportReason" class="form-label">What is wrong with this listing?</label>
+                    <textarea id="reportReason" class="form-textarea" required></textarea>
+                </div>
+                <div class="modal-price-bar">
+                    <span></span>
+                    <button type="submit" class="btn-buy">Send Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- //Footer Part -->
+    <footer id="footer-section">
+        <div class="footer-top">
+            <div class="logo-container">
+                <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+            </div>
+            <div class="footer-socials">
+                <span>Follow @Riftplace_TCG</span>
+                <a href="https://x.com/Jmes_sss" target="_blank"><img src="pic/Logos/X.png" class="contact-img"></a>
+                <a href="https://www.facebook.com/sutikan.jan/" target="_blank"><img src="pic/Logos/fb.png" class="contact-img"></a>
+                <a href="https://www.instagram.com/jmesjmesjmes/" target="_blank"><img src="pic/Logos/ig.png" class="contact-img"></a>
+                <a href="https://www.youtube.com/@jmes1419" target="_blank"><img src="pic/Logos/yt.png" class="contact-img"></a>
+            </div>
+        </div>
+        <div class="footer-bottom-row">
+            <div class="footer-links">
+                <a href="support.html">Contact Us</a>
+                <span>|</span>
+                <a href="index.html#about">About This Site</a>
+                <span>|</span>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div>&copy; Riftplace TCG, Inc. All rights reserved.</div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

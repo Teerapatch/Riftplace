@@ -1,0 +1,22 @@
+{
+  "name": "riftplace",
+  "version": "1.0.0",
+  "description": "Riftplace - Riftbound TCG marketplace (MDT312 Web Programming project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "reset-db": "node reset-db.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.26.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

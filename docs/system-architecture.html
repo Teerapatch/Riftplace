@@ -1,0 +1,597 @@
+<title>Riftplace System Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: เอกสารคอลัมน์เดียว แผนภาพเต็มความกว้าง อ่านจากบนลงล่าง: ภาพรวม -> 1 request -> แชท -> สถานะ -> ตาราง */
+:root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --panel: #eaeef4;
+    --fg: #111822;
+    --muted: #5a6575;
+    --line: #c9d1dc;
+    --rest: #1f5fd6;
+    --live: #0b8a7c;
+    --data: #b05a06;
+    --ext: #7a8494;
+    --held: rgba(176, 90, 6, 0.08);
+    --font-display: "Chakra Petch", "IBM Plex Sans Thai", system-ui, sans-serif;
+    --font-body: "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "IBM Plex Sans Thai", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #0d1117; --surface: #161c25; --panel: #1b2230; --fg: #e5ebf2; --muted: #93a0b2;
+        --line: #2e3847; --rest: #6f9cff; --live: #33cbb7; --data: #f0a24b; --ext: #8e98a8;
+        --held: rgba(240, 162, 75, 0.09); color-scheme: dark;
+    }
+}
+:root[data-theme="dark"] {
+    --bg: #0d1117; --surface: #161c25; --panel: #1b2230; --fg: #e5ebf2; --muted: #93a0b2;
+    --line: #2e3847; --rest: #6f9cff; --live: #33cbb7; --data: #f0a24b; --ext: #8e98a8;
+    --held: rgba(240, 162, 75, 0.09); color-scheme: dark;
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+}
+.page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-block: 40px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+h1, h2 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+p { max-width: 68ch; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+.muted { color: var(--muted); }
+
+header.intro { display: flex; flex-direction: column; gap: 10px; }
+
+.channels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+.channel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.channel b { font-family: var(--font-mono); font-size: 0.86rem; }
+.channel span { font-size: 0.88rem; color: var(--muted); }
+.swatch { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 8px; }
+.sw-static { background: var(--fg); }
+.sw-rest { background: var(--rest); }
+.sw-live { background: var(--live); }
+
+section { display: flex; flex-direction: column; gap: 14px; }
+
+figure { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.fig-scroll {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+}
+.fig-scroll svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-body); }
+figcaption { font-size: 0.88rem; color: var(--muted); max-width: 80ch; }
+
+/* ---- SVG classes ---- */
+.grp { fill: var(--panel); stroke: var(--line); }
+.box { fill: var(--surface); stroke: var(--line); }
+.zone { fill: var(--held); stroke: var(--data); stroke-dasharray: 5 4; }
+.t-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; fill: var(--fg); }
+.t-name { font-family: var(--font-mono); font-weight: 600; font-size: 12.5px; fill: var(--fg); }
+.t-sub { font-size: 11px; fill: var(--muted); }
+.t-state { font-family: var(--font-mono); font-weight: 600; font-size: 13px; fill: var(--fg); }
+.lbl { font-family: var(--font-mono); font-size: 11px; }
+.lbl-static { fill: var(--fg); }
+.lbl-rest { fill: var(--rest); }
+.lbl-live { fill: var(--live); }
+.lbl-data { fill: var(--data); }
+.lbl-ext { fill: var(--ext); }
+.lbl-muted { fill: var(--muted); }
+.ln { fill: none; stroke-width: 1.7; }
+.l-static { stroke: var(--fg); }
+.l-rest { stroke: var(--rest); }
+.l-live { stroke: var(--live); }
+.l-data { stroke: var(--data); }
+.l-ext { stroke: var(--ext); stroke-dasharray: 5 4; }
+.l-reply { stroke-dasharray: 5 4; }
+.lifeline { stroke: var(--line); stroke-dasharray: 3 5; stroke-width: 1.4; }
+.note { fill: var(--panel); stroke: var(--line); }
+.mk-static { fill: var(--fg); }
+.mk-rest { fill: var(--rest); }
+.mk-live { fill: var(--live); }
+.mk-data { fill: var(--data); }
+.mk-ext { fill: var(--ext); }
+
+/* ---- tables ---- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 640px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; }
+td code { white-space: nowrap; }
+.paths code { display: inline-block; margin: 0 6px 2px 0; }
+
+.tables {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+.tgroup {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.tgroup h3 { font-size: 0.9rem; font-weight: 600; }
+.tgroup p { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+
+ul.points { display: flex; flex-direction: column; gap: 6px; padding-left: 20px; max-width: 80ch; }
+
+@media (max-width: 720px) {
+    .channels { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="page">
+
+<header class="intro">
+    <div class="eyebrow">MDT312 Web Programming · Riftplace</div>
+    <h1>Riftplace System Architecture</h1>
+    <p>Riftplace ใช้ <b>เซิร์ฟเวอร์ Node.js ตัวเดียว</b> (<code>server.js</code>, พอร์ต 3000) ที่รวม Express กับ Socket.io ไว้ใน http server เดียวกัน
+        หน้าเว็บ (HTML/CSS/JS ล้วน) คุยกับเซิร์ฟเวอร์ผ่าน 3 ช่องทาง และเซิร์ฟเวอร์เป็นตัวเดียวที่ติดต่อฐานข้อมูล MySQL ใน XAMPP</p>
+</header>
+
+<div class="channels" aria-label="ช่องทางที่ frontend ติดต่อ backend">
+    <div class="channel">
+        <b><span class="swatch sw-static"></span>1 · HTTP ไฟล์ static</b>
+        <span>เบราว์เซอร์ขอไฟล์ .html .css .js และรูป <code>express.static('public')</code> ส่งไฟล์กลับไปตรง ๆ</span>
+    </div>
+    <div class="channel">
+        <b><span class="swatch sw-rest"></span>2 · REST API (fetch)</b>
+        <span><code>api()</code> ใน common.js เรียก <code>/api/*</code> ส่ง/รับ JSON พร้อม cookie session · 43 เส้นทาง</span>
+    </div>
+    <div class="channel">
+        <b><span class="swatch sw-live"></span>3 · Socket.io (realtime)</b>
+        <span>เฉพาะหน้าแชท เชื่อมต่อค้างไว้ ส่ง <code>send_message</code> และรับ <code>new_message</code> ทันที</span>
+    </div>
+</div>
+
+<section>
+    <h2>ภาพรวมระบบ</h2>
+    <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 1040 650" role="img" aria-label="ภาพรวม: เบราว์เซอร์ติดต่อเซิร์ฟเวอร์ Node.js ผ่าน HTTP static, REST API และ Socket.io; คำขอ API ผ่าน body-parser, express-session, requireLogin ไปยัง routes แล้ว routes และ Socket.io ใช้ db.js ติดต่อ MySQL; รูปที่อัปโหลดเขียนลง public/uploads; รูปการ์ดโหลดจาก Riot CDN โดยตรง">
+            <defs>
+                <marker id="o-static" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-static"/></marker>
+                <marker id="o-rest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-rest"/></marker>
+                <marker id="o-live" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-live"/></marker>
+                <marker id="o-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-data"/></marker>
+                <marker id="o-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-ext"/></marker>
+            </defs>
+
+            <!-- Browser -->
+            <rect class="grp" x="20" y="40" width="240" height="500" rx="14"/>
+            <text class="t-title" x="36" y="68">Browser</text>
+            <text class="t-sub" x="36" y="86">Frontend · ไฟล์ใน public/</text>
+
+            <rect class="box" x="36" y="104" width="208" height="52" rx="8"/>
+            <text class="t-name" x="48" y="126">หน้า HTML 13 หน้า</text>
+            <text class="t-sub" x="48" y="144">+ style.css · JS แยกไฟล์</text>
+
+            <rect class="box" x="36" y="176" width="208" height="52" rx="8"/>
+            <text class="t-name" x="48" y="198">js/common.js</text>
+            <text class="t-sub" x="48" y="216">api() · loadMe() · showToast()</text>
+
+            <rect class="box" x="36" y="248" width="208" height="52" rx="8"/>
+            <text class="t-name" x="48" y="270">js/&lt;หน้า&gt;.js</text>
+            <text class="t-sub" x="48" y="288">window.onload → โหลดข้อมูล</text>
+
+            <rect class="box" x="36" y="320" width="208" height="52" rx="8"/>
+            <text class="t-name" x="48" y="342">Cookie connect.sid</text>
+            <text class="t-sub" x="48" y="360">แนบไปกับทุก request อัตโนมัติ</text>
+
+            <rect class="box" x="36" y="392" width="208" height="52" rx="8"/>
+            <text class="t-name" x="48" y="414">socket.io client</text>
+            <text class="t-sub" x="48" y="432">chat.html เรียก io()</text>
+
+            <rect class="box" x="36" y="464" width="208" height="52" rx="8"/>
+            <text class="t-name" x="48" y="486">&lt;img&gt; รูปการ์ด</text>
+            <text class="t-sub" x="48" y="504">cardImage(url, 240)</text>
+
+            <!-- page js -> common.js -->
+            <line class="ln l-static" x1="140" y1="248" x2="140" y2="230" marker-end="url(#o-static)"/>
+            <text class="lbl lbl-muted" x="150" y="243">เรียก api()</text>
+
+            <!-- Server -->
+            <rect class="grp" x="410" y="40" width="360" height="500" rx="14"/>
+            <text class="t-title" x="426" y="68">Node.js server</text>
+            <text class="t-sub" x="426" y="86">server.js · http://localhost:3000</text>
+
+            <rect class="box" x="426" y="104" width="270" height="52" rx="8"/>
+            <text class="t-name" x="438" y="126">express.static('public')</text>
+            <text class="t-sub" x="438" y="144">ส่งไฟล์ HTML · CSS · JS · รูป</text>
+
+            <rect class="box" x="426" y="176" width="270" height="52" rx="8"/>
+            <text class="t-name" x="438" y="198">body-parser + express-session</text>
+            <text class="t-sub" x="438" y="216">แปลง JSON · อ่าน req.session.user</text>
+
+            <rect class="box" x="426" y="248" width="270" height="52" rx="8"/>
+            <text class="t-name" x="438" y="270">requireLogin / requireAdmin</text>
+            <text class="t-sub" x="438" y="288">helpers.js · ไม่ผ่านตอบ 401 / 403</text>
+
+            <rect class="box" x="426" y="320" width="270" height="52" rx="8"/>
+            <text class="t-name" x="438" y="342">routes/*.js · 43 API</text>
+            <text class="t-sub" x="438" y="360">8 ไฟล์ · app.get / app.post</text>
+
+            <rect class="box" x="426" y="392" width="214" height="52" rx="8"/>
+            <text class="t-name" x="438" y="414">Socket.io · chat.js</text>
+            <text class="t-sub" x="438" y="432">ห้อง user-&lt;id&gt; · ใช้ session เดียวกัน</text>
+
+            <rect class="box" x="426" y="464" width="270" height="52" rx="8"/>
+            <text class="t-name" x="438" y="486">db.js · queryDB(sql)</text>
+            <text class="t-sub" x="438" y="504">mysql.format(sql, [ค่า])</text>
+
+            <!-- server internal flow -->
+            <line class="ln l-rest" x1="561" y1="228" x2="561" y2="246" marker-end="url(#o-rest)"/>
+            <text class="lbl lbl-muted" x="570" y="242">next()</text>
+            <line class="ln l-rest" x1="561" y1="300" x2="561" y2="318" marker-end="url(#o-rest)"/>
+            <text class="lbl lbl-muted" x="570" y="314">next()</text>
+            <line class="ln l-data" x1="670" y1="372" x2="670" y2="462" marker-end="url(#o-data)"/>
+            <text class="lbl lbl-data" x="678" y="420">SQL</text>
+            <line class="ln l-data" x1="533" y1="444" x2="533" y2="462" marker-end="url(#o-data)"/>
+            <text class="lbl lbl-data" x="542" y="458">INSERT</text>
+
+            <!-- Browser <-> Server: static -->
+            <line class="ln l-static" x1="244" y1="124" x2="424" y2="124" marker-end="url(#o-static)"/>
+            <text class="lbl lbl-static" x="335" y="116" text-anchor="middle">GET /หน้า.html .css .js</text>
+            <line class="ln l-static l-reply" x1="426" y1="138" x2="246" y2="138" marker-end="url(#o-static)"/>
+            <text class="lbl lbl-static" x="335" y="154" text-anchor="middle">ไฟล์หน้าเว็บ</text>
+
+            <!-- Browser <-> Server: REST -->
+            <line class="ln l-rest" x1="244" y1="196" x2="424" y2="196" marker-end="url(#o-rest)"/>
+            <text class="lbl lbl-rest" x="335" y="188" text-anchor="middle">fetch /api/* + cookie</text>
+            <line class="ln l-rest l-reply" x1="426" y1="210" x2="246" y2="210" marker-end="url(#o-rest)"/>
+            <text class="lbl lbl-rest" x="335" y="226" text-anchor="middle">JSON { ok, message }</text>
+
+            <!-- Browser <-> Server: Socket.io -->
+            <line class="ln l-live" x1="244" y1="412" x2="424" y2="412" marker-end="url(#o-live)"/>
+            <text class="lbl lbl-live" x="335" y="404" text-anchor="middle">emit('send_message')</text>
+            <line class="ln l-live" x1="426" y1="426" x2="246" y2="426" marker-end="url(#o-live)"/>
+            <text class="lbl lbl-live" x="335" y="442" text-anchor="middle">on('new_message')</text>
+
+            <!-- Right column: legend -->
+            <text class="t-sub" x="860" y="104">ประเภทเส้น</text>
+            <line class="ln l-static" x1="860" y1="124" x2="890" y2="124"/>
+            <text class="lbl lbl-static" x="898" y="128">ไฟล์ static</text>
+            <line class="ln l-rest" x1="860" y1="148" x2="890" y2="148"/>
+            <text class="lbl lbl-rest" x="898" y="152">fetch /api (JSON)</text>
+            <line class="ln l-live" x1="860" y1="172" x2="890" y2="172"/>
+            <text class="lbl lbl-live" x="898" y="176">Socket.io</text>
+            <line class="ln l-data" x1="860" y1="196" x2="890" y2="196"/>
+            <text class="lbl lbl-data" x="898" y="200">SQL / เขียนไฟล์</text>
+            <line class="ln l-ext" x1="860" y1="220" x2="890" y2="220"/>
+            <text class="lbl lbl-ext" x="898" y="224">ภายนอก</text>
+            <line class="ln l-static l-reply" x1="860" y1="244" x2="890" y2="244"/>
+            <text class="lbl lbl-muted" x="898" y="248">เส้นประ = ตอบกลับ</text>
+
+            <!-- Right column: uploads -->
+            <rect class="box" x="860" y="320" width="160" height="52" rx="8"/>
+            <text class="t-name" x="872" y="342">public/uploads/</text>
+            <text class="t-sub" x="872" y="360">รูปที่ผู้ใช้อัปโหลด</text>
+            <line class="ln l-data" x1="696" y1="346" x2="858" y2="346" marker-end="url(#o-data)"/>
+            <text class="lbl lbl-data" x="815" y="338" text-anchor="middle">saveImage()</text>
+
+            <!-- Right column: MySQL -->
+            <rect class="grp" x="860" y="440" width="160" height="100" rx="12"/>
+            <text class="t-title" x="872" y="466">MySQL</text>
+            <text class="t-sub" x="872" y="486">XAMPP · database riftplace</text>
+            <text class="t-sub" x="872" y="504">14 ตาราง</text>
+            <text class="t-sub" x="872" y="522">127.0.0.1:3306</text>
+            <line class="ln l-data" x1="696" y1="490" x2="858" y2="490" marker-end="url(#o-data)"/>
+            <text class="lbl lbl-data" x="815" y="482" text-anchor="middle">mysql2</text>
+            <line class="ln l-data l-reply" x1="860" y1="504" x2="698" y2="504" marker-end="url(#o-data)"/>
+            <text class="lbl lbl-data" x="779" y="520" text-anchor="middle">rows</text>
+
+            <!-- Bottom: Riot CDN -->
+            <rect class="box" x="36" y="578" width="208" height="56" rx="8"/>
+            <text class="t-name" x="48" y="600">Riot CDN</text>
+            <text class="t-sub" x="48" y="618">cmsassets.rgpub.io · รูปการ์ด</text>
+            <line class="ln l-ext" x1="140" y1="516" x2="140" y2="576" marker-end="url(#o-ext)"/>
+            <text class="lbl lbl-ext" x="150" y="562">GET รูปตรง</text>
+
+            <!-- Bottom: card data json -->
+            <rect class="box" x="426" y="578" width="270" height="56" rx="8"/>
+            <text class="t-name" x="438" y="600">data/riftbound-cards.json</text>
+            <text class="t-sub" x="438" y="618">การ์ด 1,408 ใบ · 6 ชุด</text>
+            <line class="ln l-data" x1="561" y1="578" x2="561" y2="518" marker-end="url(#o-data)"/>
+            <text class="lbl lbl-data" x="570" y="560">importCards() ครั้งแรก</text>
+        </svg>
+        </div>
+        <figcaption>เบราว์เซอร์ไม่เคยติดต่อฐานข้อมูลเอง ทุกอย่างผ่านเซิร์ฟเวอร์ คำขอ API เดินผ่าน middleware ตามลำดับ (แปลง JSON → อ่าน session → ตรวจสิทธิ์) ก่อนถึงไฟล์ใน <code>routes/</code>
+            ส่วนแชทเข้าทาง Socket.io ซึ่งใช้ session ตัวเดียวกัน (<code>io.engine.use(sessionMiddleware)</code>) ทั้งสองทางเรียก <code>queryDB()</code> ใน db.js เพื่อคุยกับ MySQL
+            มีแค่รูปการ์ดที่เบราว์เซอร์โหลดจาก Riot CDN ตรง ๆ</figcaption>
+    </figure>
+</section>
+
+<section>
+    <h2>ทางเดินของ 1 request: กดปุ่ม Pay</h2>
+    <p>ตัวอย่างจากหน้า My Orders เมื่อผู้ซื้อจ่ายเงินเข้าระบบตัวกลาง (escrow) ทุก API ในระบบเดินตามรูปแบบนี้ ต่างกันแค่ SQL ข้างใน</p>
+    <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 1000 470" role="img" aria-label="ลำดับการจ่ายเงิน: orders.js ส่ง POST /api/orders/pay พร้อม cookie, middleware ตรวจ session, routes/orders.js ตรวจคำสั่งซื้อ หักเงินด้วย UPDATE ที่มีเงื่อนไข balance >= ยอด แล้วเปลี่ยนสถานะเป็น paid ด้วยเงื่อนไข status = pending_payment ก่อนตอบ JSON กลับ">
+            <defs>
+                <marker id="p-rest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-rest"/></marker>
+                <marker id="p-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-data"/></marker>
+            </defs>
+            <!-- lanes -->
+            <rect class="box" x="20" y="16" width="180" height="44" rx="8"/>
+            <text class="t-name" x="110" y="36" text-anchor="middle">Browser</text>
+            <text class="t-sub" x="110" y="52" text-anchor="middle">js/orders.js</text>
+            <rect class="box" x="280" y="16" width="180" height="44" rx="8"/>
+            <text class="t-name" x="370" y="36" text-anchor="middle">Middleware</text>
+            <text class="t-sub" x="370" y="52" text-anchor="middle">session + requireLogin</text>
+            <rect class="box" x="540" y="16" width="180" height="44" rx="8"/>
+            <text class="t-name" x="630" y="36" text-anchor="middle">routes/orders.js</text>
+            <text class="t-sub" x="630" y="52" text-anchor="middle">app.post('/api/orders/pay')</text>
+            <rect class="box" x="800" y="16" width="180" height="44" rx="8"/>
+            <text class="t-name" x="890" y="36" text-anchor="middle">MySQL</text>
+            <text class="t-sub" x="890" y="52" text-anchor="middle">users · orders</text>
+            <line class="lifeline" x1="110" y1="60" x2="110" y2="456"/>
+            <line class="lifeline" x1="370" y1="60" x2="370" y2="456"/>
+            <line class="lifeline" x1="630" y1="60" x2="630" y2="456"/>
+            <line class="lifeline" x1="890" y1="60" x2="890" y2="456"/>
+
+            <!-- 1 -->
+            <rect class="note" x="30" y="76" width="160" height="34" rx="6"/>
+            <text class="lbl lbl-static" x="110" y="97" text-anchor="middle">withLoading(ปุ่ม)</text>
+            <!-- 2 -->
+            <text class="lbl lbl-rest" x="240" y="130" text-anchor="middle">POST /api/orders/pay</text>
+            <text class="lbl lbl-muted" x="240" y="152" text-anchor="middle">{ orderId } + cookie</text>
+            <line class="ln l-rest" x1="110" y1="138" x2="368" y2="138" marker-end="url(#p-rest)"/>
+            <!-- 3 -->
+            <text class="lbl lbl-rest" x="500" y="176" text-anchor="middle">req.session.user มีแล้ว → next()</text>
+            <line class="ln l-rest" x1="370" y1="184" x2="628" y2="184" marker-end="url(#p-rest)"/>
+            <!-- 4 -->
+            <text class="lbl lbl-data" x="760" y="214" text-anchor="middle">SELECT order ของผู้ซื้อ</text>
+            <line class="ln l-data" x1="630" y1="222" x2="888" y2="222" marker-end="url(#p-data)"/>
+            <line class="ln l-data l-reply" x1="890" y1="238" x2="632" y2="238" marker-end="url(#p-data)"/>
+            <text class="lbl lbl-muted" x="760" y="254" text-anchor="middle">status = pending_payment ✓</text>
+            <!-- 5 -->
+            <text class="lbl lbl-data" x="760" y="282" text-anchor="middle">UPDATE users … WHERE balance &gt;= ?</text>
+            <line class="ln l-data" x1="630" y1="290" x2="888" y2="290" marker-end="url(#p-data)"/>
+            <line class="ln l-data l-reply" x1="890" y1="306" x2="632" y2="306" marker-end="url(#p-data)"/>
+            <text class="lbl lbl-muted" x="760" y="322" text-anchor="middle">affectedRows = 1 (เงินพอ)</text>
+            <!-- 6 -->
+            <text class="lbl lbl-data" x="760" y="350" text-anchor="middle">UPDATE orders SET status = 'paid'</text>
+            <line class="ln l-data" x1="630" y1="358" x2="888" y2="358" marker-end="url(#p-data)"/>
+            <text class="lbl lbl-muted" x="760" y="374" text-anchor="middle">WHERE status = 'pending_payment'</text>
+            <!-- 7 -->
+            <text class="lbl lbl-rest" x="370" y="398" text-anchor="middle">res.json({ ok: true, message })</text>
+            <line class="ln l-rest l-reply" x1="630" y1="406" x2="112" y2="406" marker-end="url(#p-rest)"/>
+            <!-- 8 -->
+            <rect class="note" x="30" y="420" width="160" height="34" rx="6"/>
+            <text class="lbl lbl-static" x="110" y="441" text-anchor="middle">showResult() + โหลดใหม่</text>
+        </svg>
+        </div>
+        <figcaption>เงินและสถานะเปลี่ยนด้วย <code>UPDATE … WHERE</code> ที่มีเงื่อนไขเสมอ แล้วเช็ก <code>affectedRows</code>
+            ถ้าเงินไม่พอ หรือคำสั่งซื้อถูกจ่ายไปแล้ว (เช่นกดปุ่มสองครั้ง) แถวจะไม่ถูกแก้ ระบบตอบ <code>{ ok: false }</code> และไม่หักเงินซ้ำ
+            ฝั่งหน้าเว็บ <code>withLoading()</code> ปิดปุ่มระหว่างรอ เป็นอีกชั้นที่กันกดซ้ำ</figcaption>
+    </figure>
+</section>
+
+<section>
+    <h2>แชทสด: Socket.io</h2>
+    <p>ตอนเปิดหน้า chat.html เบราว์เซอร์เรียก <code>io()</code> แล้ว cookie session ถูกส่งไปด้วย เซิร์ฟเวอร์จึงรู้ว่าเป็นใครและให้เข้าห้อง <code>user-&lt;id&gt;</code> ของตัวเอง
+        ประวัติแชทเก่าโหลดผ่าน REST (<code>GET /api/chat/messages/:userId</code>) ส่วนข้อความใหม่วิ่งผ่าน socket</p>
+    <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 1000 330" role="img" aria-label="ลำดับแชท: ผู้ซื้อ emit send_message ไปที่เซิร์ฟเวอร์ เซิร์ฟเวอร์ INSERT ลงตาราง messages แล้วส่ง new_message ไปห้องของผู้ขายและห้องของผู้ซื้อ ทั้งสองฝั่งแสดงข้อความทันที">
+            <defs>
+                <marker id="c-live" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-live"/></marker>
+                <marker id="c-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-data"/></marker>
+            </defs>
+            <rect class="box" x="20" y="16" width="180" height="44" rx="8"/>
+            <text class="t-name" x="110" y="36" text-anchor="middle">Browser ผู้ซื้อ</text>
+            <text class="t-sub" x="110" y="52" text-anchor="middle">ห้อง user-5</text>
+            <rect class="box" x="280" y="16" width="180" height="44" rx="8"/>
+            <text class="t-name" x="370" y="36" text-anchor="middle">Socket.io server</text>
+            <text class="t-sub" x="370" y="52" text-anchor="middle">routes/chat.js</text>
+            <rect class="box" x="540" y="16" width="180" height="44" rx="8"/>
+            <text class="t-name" x="630" y="36" text-anchor="middle">MySQL</text>
+            <text class="t-sub" x="630" y="52" text-anchor="middle">ตาราง messages</text>
+            <rect class="box" x="800" y="16" width="180" height="44" rx="8"/>
+            <text class="t-name" x="890" y="36" text-anchor="middle">Browser ผู้ขาย</text>
+            <text class="t-sub" x="890" y="52" text-anchor="middle">ห้อง user-2</text>
+            <line class="lifeline" x1="110" y1="60" x2="110" y2="316"/>
+            <line class="lifeline" x1="370" y1="60" x2="370" y2="316"/>
+            <line class="lifeline" x1="630" y1="60" x2="630" y2="316"/>
+            <line class="lifeline" x1="890" y1="60" x2="890" y2="316"/>
+
+            <text class="lbl lbl-live" x="240" y="94" text-anchor="middle">emit('send_message')</text>
+            <text class="lbl lbl-muted" x="240" y="116" text-anchor="middle">{ to: 2, body }</text>
+            <line class="ln l-live" x1="110" y1="102" x2="368" y2="102" marker-end="url(#c-live)"/>
+
+            <text class="lbl lbl-data" x="500" y="140" text-anchor="middle">INSERT INTO messages</text>
+            <line class="ln l-data" x1="370" y1="148" x2="628" y2="148" marker-end="url(#c-data)"/>
+            <line class="ln l-data l-reply" x1="630" y1="164" x2="372" y2="164" marker-end="url(#c-data)"/>
+            <text class="lbl lbl-muted" x="500" y="180" text-anchor="middle">insertId</text>
+
+            <text class="lbl lbl-live" x="630" y="210" text-anchor="middle">io.to('user-2').emit('new_message')</text>
+            <line class="ln l-live" x1="370" y1="218" x2="888" y2="218" marker-end="url(#c-live)"/>
+            <text class="lbl lbl-live" x="240" y="210" text-anchor="middle">.to('user-5') ด้วย</text>
+            <line class="ln l-live" x1="370" y1="218" x2="112" y2="218" marker-end="url(#c-live)"/>
+
+            <rect class="note" x="30" y="252" width="160" height="34" rx="6"/>
+            <text class="lbl lbl-static" x="110" y="273" text-anchor="middle">appendMessage()</text>
+            <rect class="note" x="810" y="252" width="160" height="34" rx="6"/>
+            <text class="lbl lbl-static" x="890" y="273" text-anchor="middle">appendMessage() / toast</text>
+        </svg>
+        </div>
+        <figcaption>เซิร์ฟเวอร์บันทึกข้อความลงฐานข้อมูลก่อน แล้วค่อยส่ง <code>new_message</code> ไปทั้งห้องผู้รับและห้องผู้ส่ง (เผื่อเปิดหลายแท็บ)
+            ถ้าผู้ขายไม่ได้เปิดห้องนั้นอยู่ จะเห็น toast "New message from …" แทน แอดมินใช้ข้อความที่บันทึกไว้นี้เป็นหลักฐานตอนตัดสินข้อพิพาท</figcaption>
+    </figure>
+</section>
+
+<section>
+    <h2>สถานะคำสั่งซื้อ (Escrow)</h2>
+    <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 1000 290" role="img" aria-label="สถานะคำสั่งซื้อ: pending_payment ไป paid ไป shipped ไป received ไป completed; ยกเลิกได้ตอน pending_payment; แจ้งปัญหาได้ตอน paid shipped received ไปเป็น disputed แล้วแอดมินเลือก refunded หรือ completed; เงินถูกพักในระบบตั้งแต่ paid จนถึง disputed">
+            <defs>
+                <marker id="s-static" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-static"/></marker>
+                <marker id="s-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-data"/></marker>
+            </defs>
+            <rect class="zone" x="200" y="22" width="568" height="250" rx="16"/>
+            <text class="lbl lbl-data" x="214" y="262">เงินผู้ซื้อพักไว้ที่ระบบ (held)</text>
+
+            <rect class="box" x="20" y="70" width="150" height="46" rx="23"/>
+            <text class="t-state" x="95" y="98" text-anchor="middle">pending_payment</text>
+            <rect class="box" x="215" y="70" width="150" height="46" rx="23"/>
+            <text class="t-state" x="290" y="98" text-anchor="middle">paid</text>
+            <rect class="box" x="410" y="70" width="150" height="46" rx="23"/>
+            <text class="t-state" x="485" y="98" text-anchor="middle">shipped</text>
+            <rect class="box" x="605" y="70" width="150" height="46" rx="23"/>
+            <text class="t-state" x="680" y="98" text-anchor="middle">received</text>
+            <rect class="box" x="800" y="70" width="150" height="46" rx="23"/>
+            <text class="t-state" x="875" y="98" text-anchor="middle">completed</text>
+
+            <rect class="box" x="20" y="200" width="150" height="46" rx="23"/>
+            <text class="t-state" x="95" y="228" text-anchor="middle">cancelled</text>
+            <rect class="box" x="410" y="200" width="150" height="46" rx="23"/>
+            <text class="t-state" x="485" y="228" text-anchor="middle">disputed</text>
+            <rect class="box" x="800" y="200" width="150" height="46" rx="23"/>
+            <text class="t-state" x="875" y="228" text-anchor="middle">refunded</text>
+
+            <!-- main path -->
+            <line class="ln l-static" x1="170" y1="93" x2="213" y2="93" marker-end="url(#s-static)"/>
+            <text class="lbl lbl-muted" x="192" y="44" text-anchor="middle">ผู้ซื้อ</text>
+            <text class="lbl lbl-static" x="192" y="60" text-anchor="middle">Pay</text>
+            <line class="ln l-static" x1="365" y1="93" x2="408" y2="93" marker-end="url(#s-static)"/>
+            <text class="lbl lbl-muted" x="387" y="44" text-anchor="middle">ผู้ขาย</text>
+            <text class="lbl lbl-static" x="387" y="60" text-anchor="middle">Ship + เลขพัสดุ</text>
+            <line class="ln l-static" x1="560" y1="93" x2="603" y2="93" marker-end="url(#s-static)"/>
+            <text class="lbl lbl-muted" x="582" y="44" text-anchor="middle">ผู้ซื้อ</text>
+            <text class="lbl lbl-static" x="582" y="60" text-anchor="middle">Received</text>
+            <line class="ln l-data" x1="755" y1="93" x2="798" y2="93" marker-end="url(#s-data)"/>
+            <text class="lbl lbl-muted" x="777" y="44" text-anchor="middle">ผู้ซื้อ</text>
+            <text class="lbl lbl-data" x="777" y="60" text-anchor="middle">Accept → ผู้ขาย −3%</text>
+
+            <!-- cancel -->
+            <line class="ln l-static" x1="95" y1="116" x2="95" y2="198" marker-end="url(#s-static)"/>
+            <text class="lbl lbl-static" x="104" y="156">Cancel</text>
+            <text class="lbl lbl-muted" x="104" y="172">คืนสต็อก</text>
+
+            <!-- dispute -->
+            <line class="ln l-static" x1="290" y1="116" x2="448" y2="198" marker-end="url(#s-static)"/>
+            <line class="ln l-static" x1="485" y1="116" x2="485" y2="198" marker-end="url(#s-static)"/>
+            <line class="ln l-static" x1="680" y1="116" x2="522" y2="198" marker-end="url(#s-static)"/>
+            <text class="lbl lbl-static" x="477" y="152" text-anchor="end">Report</text>
+            <text class="lbl lbl-static" x="477" y="168" text-anchor="end">problem</text>
+
+            <!-- admin decisions -->
+            <line class="ln l-data" x1="560" y1="234" x2="798" y2="234" marker-end="url(#s-data)"/>
+            <text class="lbl lbl-data" x="680" y="252" text-anchor="middle">แอดมิน Refund</text>
+            <line class="ln l-data" x1="556" y1="204" x2="812" y2="118" marker-end="url(#s-data)"/>
+            <text class="lbl lbl-data" x="700" y="196" text-anchor="middle">แอดมิน Release</text>
+        </svg>
+        </div>
+        <figcaption>ผู้ซื้อกด Accept ได้ตั้งแต่ <code>shipped</code> หรือ <code>received</code> ระบบจึงโอนเงินให้ผู้ขายหลังหักค่าธรรมเนียม 3% (<code>FEE_RATE</code> ใน helpers.js)
+            ถ้าแจ้งปัญหา แอดมินดูหลักฐานรูป แชท และคำสั่งซื้อในหน้า Admin แล้วเลือกคืนเงินผู้ซื้อหรือปล่อยเงินให้ผู้ขาย การเปลี่ยนสถานะทุกเส้นใช้ <code>UPDATE … WHERE status = ?</code></figcaption>
+    </figure>
+</section>
+
+<section>
+    <h2>API ทั้งหมด (43 เส้นทาง)</h2>
+    <p>แต่ละไฟล์ใน <code>routes/</code> export ฟังก์ชัน <code>(app) =&gt; { … }</code> และ server.js โหลดด้วย <code>require('./routes/x')(app)</code> ใช้แค่ GET กับ POST ตอบเป็น JSON รูปแบบ <code>{ ok, message, … }</code></p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>ไฟล์</th><th>จำนวน</th><th>เส้นทาง</th><th>หน้าที่เรียกใช้</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>auth.js</code></td><td class="num">4</td>
+                    <td class="paths"><code>POST /api/register</code><code>POST /api/login</code><code>POST /api/logout</code><code>GET /api/me</code></td>
+                    <td>login, register, ทุกหน้า (loadMe)</td></tr>
+                <tr><td><code>listings.js</code></td><td class="num">7</td>
+                    <td class="paths"><code>GET /api/listings</code><code>GET /api/listings/mine</code><code>POST /api/listings</code><code>POST /api/listings/delete</code><code>GET /api/sets</code><code>GET /api/cards</code><code>GET /api/cards/:id</code></td>
+                    <td>index, marketplace, trade, cards, profile</td></tr>
+                <tr><td><code>cart.js</code></td><td class="num">3</td>
+                    <td class="paths"><code>GET /api/cart</code><code>POST /api/cart/add</code><code>POST /api/cart/remove</code></td>
+                    <td>marketplace, cart</td></tr>
+                <tr><td><code>orders.js</code></td><td class="num">9</td>
+                    <td class="paths"><code>POST /api/checkout</code><code>GET /api/orders</code><code>POST …/pay</code><code>…/cancel</code><code>…/ship</code><code>…/receive</code><code>…/accept</code><code>…/dispute</code><code>…/review</code></td>
+                    <td>cart, orders</td></tr>
+                <tr><td><code>users.js</code></td><td class="num">5</td>
+                    <td class="paths"><code>GET /api/users/:id</code><code>POST /api/profile</code><code>POST /api/profile/address</code><code>POST /api/wallet/topup</code><code>POST /api/reports</code></td>
+                    <td>profile, orders, support, marketplace</td></tr>
+                <tr><td><code>chat.js</code></td><td class="num">2</td>
+                    <td class="paths"><code>GET /api/chat/threads</code><code>GET /api/chat/messages/:userId</code> + socket <code>send_message</code> / <code>new_message</code></td>
+                    <td>chat</td></tr>
+                <tr><td><code>admin.js</code></td><td class="num">9</td>
+                    <td class="paths"><code>GET /api/admin/listings</code><code>…/listings/status</code><code>…/disputes</code><code>…/disputes/resolve</code><code>…/messages</code><code>…/reports</code><code>…/reports/close</code><code>…/users</code><code>…/users/verify</code></td>
+                    <td>post_approve (แอดมินเท่านั้น)</td></tr>
+                <tr><td><code>community.js</code></td><td class="num">4</td>
+                    <td class="paths"><code>GET /api/posts</code><code>POST /api/posts</code><code>POST /api/posts/like</code><code>POST /api/posts/comment</code></td>
+                    <td>community</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>ฐานข้อมูล (14 ตาราง)</h2>
+    <p>db.js สร้างฐานข้อมูล <code>riftplace</code> และทุกตารางด้วย <code>CREATE TABLE IF NOT EXISTS</code> ตอนเริ่มเซิร์ฟเวอร์ ถ้ายังไม่มีผู้ใช้จะใส่ข้อมูลตัวอย่างและนำเข้าการ์ดจากไฟล์ JSON</p>
+    <div class="tables">
+        <div class="tgroup"><h3>ผู้ใช้และกระเป๋าเงิน</h3><p>users</p></div>
+        <div class="tgroup"><h3>คลังการ์ด</h3><p>card_sets · cards</p></div>
+        <div class="tgroup"><h3>ซื้อขาย</h3><p>listings · cart_items · orders · order_items · reviews</p></div>
+        <div class="tgroup"><h3>แชทและข้อพิพาท</h3><p>messages · disputes · reports</p></div>
+        <div class="tgroup"><h3>Community</h3><p>posts · post_likes · post_comments</p></div>
+    </div>
+</section>
+
+<section>
+    <h2>เทคโนโลยีที่ใช้</h2>
+    <ul class="points">
+        <li><b>Frontend:</b> HTML, CSS, JavaScript ล้วน · <code>fetch</code> + async/await · socket.io client · รูปอัปโหลดแปลงเป็น base64 ด้วย FileReader</li>
+        <li><b>Backend:</b> Node.js · Express 5 · body-parser · express-session (เก็บ session ในหน่วยความจำ) · Socket.io · crypto (เข้ารหัสรหัสผ่าน) · fs/promises (เขียนรูป)</li>
+        <li><b>Database:</b> MySQL (MariaDB) จาก XAMPP · mysql2 แบบ <code>queryDB(sql)</code> + <code>mysql.format(sql, [ค่า])</code> กัน SQL injection · ต่อใหม่อัตโนมัติถ้าการเชื่อมต่อหลุด</li>
+        <li><b>ข้อมูลภายนอก:</b> ข้อมูลการ์ดจาก riftbound-card-data (Riot card gallery) · รูปการ์ดโหลดจาก Riot CDN</li>
+    </ul>
+</section>
+
+</div>
